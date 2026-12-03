@@ -1,82 +1,314 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#090909">
-  <meta name="description" content="TRAUCRUZ: vídeos, publicações, lives e novidades.">
+
+  <meta name="description" content="TRAUCRUZ: meu espaço oficial na internet. Vídeos, fotos, projetos e novidades.">
+
   <title>TRAUCRUZ | Site Oficial</title>
+
+  <link rel="icon" href="https://www.youtube.com/s/desktop/12c7e7b8/img/favicon_32x32.png">
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
+
+  <!-- MENU -->
   <header class="topbar">
-    <a class="logo" href="#inicio">TRAUCRUZ<span>.</span></a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
+    <a class="logo" href="#inicio">
+      TRAUCRUZ<span>.</span>
+    </a>
+
+    <button
+      class="menu-toggle"
+      id="menuToggle"
+      aria-label="Abrir menu"
+    >
+      ☰
+    </button>
+
     <nav id="nav">
-      <a href="#inicio">Início</a><a href="#videos">Vídeos</a>
-      <a href="#instagram">Instagram</a><a href="#sobre">Sobre</a>
-      <a href="#redes">Redes</a>
+      <a href="#inicio">Início</a>
+      <a href="#videos">YouTube</a>
+      <a href="#instagram">Instagram</a>
+      <a href="#sobre">Sobre mim</a>
     </nav>
   </header>
 
   <main>
+
+    <!-- APRESENTAÇÃO -->
     <section class="hero" id="inicio">
+
       <div class="hero-content">
-        <p class="eyebrow"><span class="live-dot"></span> SITE OFICIAL</p>
-        <h1>MINHA INTERNET.<br><span>MEU MUNDO.</span></h1>
-        <p class="intro">Vídeos, jogos, motos, lives e momentos. Acompanhe tudo em um só lugar.</p>
+
+        <p class="eyebrow">
+          <span class="live-dot"></span>
+          SITE OFICIAL TRAUCRUZ
+        </p>
+
+        <h1>
+          MINHA INTERNET.
+          <br>
+          <span>MEU MUNDO.</span>
+        </h1>
+
+        <p class="intro">
+          Bem-vindo ao meu espaço oficial.
+          Aqui você encontra meus vídeos, fotos,
+          projetos, momentos e novidades.
+        </p>
+
         <div class="actions">
-          <a class="btn primary" href="#videos">VER MEUS VÍDEOS</a>
-          <a class="btn ghost" href="https://www.youtube.com/@tcz_oficial" target="_blank" rel="noopener">MEU YOUTUBE ↗</a>
+
+          <a class="btn primary" href="#videos">
+            ASSISTIR VÍDEOS
+          </a>
+
+          <a
+            class="btn ghost"
+            href="https://www.instagram.com/traucruz_ofc/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            MEU INSTAGRAM ↗
+          </a>
+
         </div>
+
       </div>
-      <div class="hero-mark" aria-hidden="true">TCZ</div>
+
+      <div class="hero-mark" aria-hidden="true">
+        TCZ
+      </div>
+
     </section>
 
+    <!-- FRASE DE IDENTIDADE -->
+    <section class="section">
+
+      <p class="eyebrow">ALÉM DAS REDES SOCIAIS</p>
+
+      <h2>
+        ESTE É O MEU
+        <span>UNIVERSO.</span>
+      </h2>
+
+      <p class="section-note">
+        Um lugar para acompanhar tudo o que faz parte
+        da minha jornada na internet.
+      </p>
+
+    </section>
+
+    <!-- YOUTUBE -->
     <section class="section" id="videos">
+
       <div class="section-heading">
-        <div><p class="eyebrow">DO CANAL PARA CÁ</p><h2>ÚLTIMOS <span>VÍDEOS</span></h2></div>
-        <a class="text-link" href="https://www.youtube.com/@tcz_oficial" target="_blank" rel="noopener">VER CANAL ↗</a>
+
+        <div>
+          <p class="eyebrow">VÍDEOS E CONTEÚDOS</p>
+
+          <h2>
+            ÚLTIMOS
+            <span>VÍDEOS.</span>
+          </h2>
+        </div>
+
+        <a
+          class="text-link"
+          href="https://www.youtube.com/@tcz_oficial"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          VER CANAL ↗
+        </a>
+
       </div>
-      <p class="section-note">Os vídeos mais recentes do canal aparecem aqui.</p>
+
+      <p class="section-note">
+        Confira os vídeos mais recentes do canal TRAUCRUZ.
+      </p>
+
       <div id="videoGrid" class="video-grid">
-        <div class="loading">Carregando vídeos...</div>
+
+        <div class="loading">
+          Carregando vídeos...
+        </div>
+
       </div>
-      <p class="small-note" id="videoStatus"></p>
+
+      <p class="small-note" id="videoStatus">
+        Conectando ao YouTube...
+      </p>
+
     </section>
 
-    <section class="section instagram-section" id="instagram">
+    <!-- INSTAGRAM -->
+    <section
+      class="section instagram-section"
+      id="instagram"
+    >
+
       <div class="section-heading">
-        <div><p class="eyebrow">BASTIDORES E MOMENTOS</p><h2>MEU <span>INSTAGRAM</span></h2></div>
-        <a class="text-link" id="instagramLink" href="https://www.instagram.com/" target="_blank" rel="noopener">ACOMPANHAR ↗</a>
+
+        <div>
+          <p class="eyebrow">FOTOS E MOMENTOS</p>
+
+          <h2>
+            MEU
+            <span>INSTAGRAM.</span>
+          </h2>
+        </div>
+
+        <a
+          class="text-link"
+          id="instagramLink"
+          href="https://www.instagram.com/traucruz_ofc/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          ACOMPANHAR ↗
+        </a>
+
       </div>
-      <p class="section-note">Algumas publicações e momentos fora dos vídeos.</p>
-      <div class="instagram-empty">
+
+      <p class="section-note">
+        Um pouco da minha vida, dos meus projetos
+        e dos momentos compartilhados.
+      </p>
+
+      <div
+        id="instagramGrid"
+        class="instagram-empty"
+      >
+
         <div class="insta-symbol">◎</div>
-        <h3>O próximo post pode aparecer aqui.</h3>
-        <p>Adicione os links das suas publicações no arquivo <code>script.js</code> para montar sua galeria.</p>
-        <a class="btn ghost" id="instagramButton" href="https://www.instagram.com/" target="_blank" rel="noopener">ABRIR INSTAGRAM ↗</a>
+
+        <h3>
+          ME ACOMPANHE NO INSTAGRAM.
+        </h3>
+
+        <p>
+          Fotos, novidades e bastidores da TRAUCRUZ.
+        </p>
+
+        <a
+          class="btn ghost"
+          id="instagramButton"
+          href="https://www.instagram.com/traucruz_ofc/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          ABRIR INSTAGRAM ↗
+        </a>
+
       </div>
+
     </section>
 
+    <!-- SOBRE -->
     <section class="about section" id="sobre">
-      <p class="eyebrow">QUEM ESTÁ POR TRÁS</p>
-      <h2>EU SOU <span>TRAUCRUZ.</span></h2>
-      <p>Este é meu espaço oficial na internet. Aqui você encontra meus conteúdos, projetos, transmissões e novidades.</p>
+
+      <p class="eyebrow">
+        QUEM ESTÁ POR TRÁS
+      </p>
+
+      <h2>
+        EU SOU
+        <span>TRAUCRUZ.</span>
+      </h2>
+
+      <p>
+        Criador de conteúdo, apaixonado por tecnologia,
+        jogos, motos, edição e criatividade.
+
+        Este é meu espaço oficial na internet.
+        Aqui compartilho meus projetos, conteúdos,
+        experiências e novidades.
+      </p>
+
+      <div class="actions">
+
+        <a
+          class="btn primary"
+          href="https://www.youtube.com/@tcz_oficial"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          MEU YOUTUBE ↗
+        </a>
+
+        <a
+          class="btn ghost"
+          href="https://www.instagram.com/traucruz_ofc/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          MEU INSTAGRAM ↗
+        </a>
+
+      </div>
+
     </section>
 
+    <!-- REDES SOCIAIS -->
     <section class="section socials" id="redes">
-      <p class="eyebrow">CONTINUE CONECTADO</p>
-      <h2>ME ENCONTRE <span>POR AÍ.</span></h2>
+
+      <p class="eyebrow">
+        CONTINUE CONECTADO
+      </p>
+
+      <h2>
+        ME ENCONTRE
+        <span>POR AÍ.</span>
+      </h2>
+
       <div class="social-links">
-        <a href="https://www.youtube.com/@tcz_oficial" target="_blank" rel="noopener">YouTube <b>↗</b></a>
-        <a id="instagramSocial" href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram <b>↗</b></a>
-        <a id="tiktokSocial" href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok <b>↗</b></a>
+
+        <a
+          href="https://www.youtube.com/@tcz_oficial"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          YouTube
+          <b>↗</b>
+        </a>
+
+        <a
+          id="instagramSocial"
+          href="https://www.instagram.com/traucruz_ofc/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Instagram
+          <b>↗</b>
+        </a>
+
       </div>
+
     </section>
+
   </main>
 
-  <footer><a class="logo" href="#inicio">TRAUCRUZ<span>.</span></a><p>FEITO PARA A INTERNET. © <span id="year"></span> TRAUCRUZ.</p></footer>
+  <!-- RODAPÉ -->
+  <footer>
+
+    <a class="logo" href="#inicio">
+      TRAUCRUZ<span>.</span>
+    </a>
+
+    <p>
+      FEITO PARA A INTERNET.
+      © <span id="year"></span> TRAUCRUZ.
+    </p>
+
+  </footer>
+
   <script src="script.js"></script>
+
 </body>
 </html>
