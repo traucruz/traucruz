@@ -3,7 +3,7 @@ const CONFIG = {
   youtubeHandle: "tcz_oficial",
   // Para carregar os vídeos automaticamente, informe o ID do canal (começa com UC...).
   // Você encontra o ID nas informações/código do canal ou usando a página do canal.
-  youtubeChannelId: "",
+  youtubeChannelId: "UCzehOWroVqWjjjNiwot1-HQ",
   instagramUrl: "https://www.instagram.com/SEU_USUARIO/",
   tiktokUrl: "https://www.tiktok.com/@SEU_USUARIO",
   // Cole aqui os links públicos dos posts do Instagram que deseja exibir.
