@@ -75,6 +75,7 @@ nav a:hover,
   border: 0;
   color: white;
   font-size: 25px;
+  cursor: pointer;
 }
 
 .hero {
@@ -116,13 +117,6 @@ nav a:hover,
   border-radius: 50%;
   margin-right: 8px;
   box-shadow: 0 0 12px var(--red);
-}
-
-h1,
-h2,
-h3,
-p {
-  margin-top: 0;
 }
 
 h1 {
@@ -176,7 +170,7 @@ h1 {
 .hero-mark {
   position: absolute;
   right: 8%;
-  font: 900 clamp(130px, 25vw, 350px)/1 'Barlow Condensed';
+  font: 900 clamp(130px, 25vw, 350px)/1 'Barlow Condensed', sans-serif;
   color: #ffffff08;
   letter-spacing: -15px;
 }
@@ -195,7 +189,7 @@ h1 {
 
 .section h2,
 .about h2 {
-  font: 900 clamp(38px, 5vw, 58px)/.95 'Barlow Condensed';
+  font: 900 clamp(38px, 5vw, 58px)/.95 'Barlow Condensed', sans-serif;
   margin: 12px 0;
 }
 
@@ -305,11 +299,46 @@ h1 {
   background: linear-gradient(110deg, #16090b, #090909 70%);
 }
 
-.about p {
+.about-content {
+  max-width: 750px;
+}
+
+.about-content p {
   color: #aaa;
-  line-height: 1.8;
+  line-height: 1.9;
   font-size: 14px;
-  max-width: 620px;
+  margin-bottom: 18px;
+}
+
+.about-highlight {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 35px;
+}
+
+.about-highlight div {
+  background: #141414;
+  border: 1px solid #292929;
+  border-left: 3px solid var(--red);
+  padding: 20px;
+}
+
+.about-highlight strong,
+.about-highlight span {
+  display: block;
+}
+
+.about-highlight strong {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+
+.about-highlight span {
+  color: #999;
+  font-size: 12px;
+  line-height: 1.5;
 }
 
 .social-links {
@@ -399,6 +428,10 @@ footer p {
   .section-heading {
     align-items: start;
     flex-direction: column;
+  }
+
+  .about-highlight {
+    grid-template-columns: 1fr;
   }
 
   .social-links {
