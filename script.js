@@ -1,63 +1,34 @@
 
-// ==========================================
-// TRAUCRUZ | CONFIGURAÇÕES DO SITE
-// ==========================================
+/* ==========================================
+   TRAUCRUZ - CONFIGURAÇÕES PRINCIPAIS
+========================================== */
 
 const CONFIG = {
-  youtubeHandle: "tcz_oficial",
-  youtubeChannelId: "UCzehOWroVqWjjjNiwot1-HQ",
+  youtube: {
+    handle: "tcz_oficial",
+    channelId: "UCzehOWroVqWjjjNiwot1-HQ",
+    maxVideos: 6
+  },
 
-  instagramUrl: "https://www.instagram.com/SEU_USUARIO/",
-  tiktokUrl: "https://www.tiktok.com/@SEU_USUARIO",
+  instagram: {
+    username: "traucruz_ofc",
+    url: "https://www.instagram.com/traucruz_ofc/",
+    posts: [
+      // Cole aqui os links das publicações públicas.
+      // Exemplo: "https://www.instagram.com/p/CODIGO/"
+    ]
+  },
 
-  maxVideos: 6
+  tiktok: {
+    url: "https://www.tiktok.com/@SEU_USUARIO"
+  }
 };
 
-// ==========================================
-// ELEMENTOS DO SITE
-// ==========================================
+/* ==========================================
+   FUNÇÕES AUXILIARES
+========================================== */
 
-const $ = (id) => document.getElementById(id);
-
-// ==========================================
-// LINKS E INFORMAÇÕES
-// ==========================================
-
-if ($("year")) {
-  $("year").textContent = new Date().getFullYear();
-}
-
-[
-  "instagramLink",
-  "instagramButton",
-  "instagramSocial"
-].forEach(id => {
-  if ($(id)) $(id).href = CONFIG.instagramUrl;
-});
-
-if ($("tiktokSocial")) {
-  $("tiktokSocial").href = CONFIG.tiktokUrl;
-}
-
-// ==========================================
-// MENU DE NAVEGAÇÃO
-// ==========================================
-
-if ($("menuToggle") && $("nav")) {
-  $("menuToggle").addEventListener("click", () => {
-    $("nav").classList.toggle("open");
-  });
-
-  document.querySelectorAll("#nav a").forEach(link => {
-    link.addEventListener("click", () => {
-      $("nav").classList.remove("open");
-    });
-  });
-}
-
-// ==========================================
-// SEGURANÇA: TEXTO HTML
-// ==========================================
+const getElement = (id) => document.getElementById(id);
 
 function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, char => ({
@@ -69,40 +40,79 @@ function escapeHTML(value) {
   })[char]);
 }
 
-// ==========================================
-// YOUTUBE: CARREGAMENTO AUTOMÁTICO
-// ==========================================
+/* ==========================================
+   LINKS E ANO
+========================================== */
+
+function setupSite() {
+  if (getElement("year")) {
+    getElement("year").textContent =
+      new Date().getFullYear();
+  }
+
+  [
+    "instagramLink",
+    "instagramButton",
+    "instagramSocial"
+  ].forEach(id => {
+    if (getElement(id)) {
+      getElement(id).href = CONFIG.instagram.url;
+    }
+  });
+
+  if (getElement("tiktokSocial")) {
+    getElement("tiktokSocial").href =
+      CONFIG.tiktok.url;
+  }
+}
+
+/* ==========================================
+   MENU DE NAVEGAÇÃO
+========================================== */
+
+function setupMenu() {
+  const toggle = getElement("menuToggle");
+  const nav = getElement("nav");
+
+  if (!toggle || !nav) return;
+
+  toggle.addEventListener("click", () => {
+    nav.classList.toggle("open");
+  });
+
+  nav.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+      nav.classList.remove("open");
+    });
+  });
+}
+
+/* ==========================================
+   YOUTUBE - VÍDEOS AUTOMÁTICOS
+========================================== */
 
 async function loadVideos() {
-  const grid = $("videoGrid");
-  const status = $("videoStatus");
+  const grid = getElement("videoGrid");
+  const status = getElement("videoStatus");
 
   if (!grid || !status) return;
 
-  if (!CONFIG.youtubeChannelId) {
-    status.textContent = "ID do canal não configurado.";
-    return;
-  }
-
-  grid.innerHTML = `
-    <div class="empty">Carregando os vídeos mais recentes...</div>
-  `;
+  grid.innerHTML =
+    '<div class="empty">Carregando vídeos do TRAUCRUZ...</div>';
 
   status.textContent = "Conectando ao YouTube...";
 
   try {
     const feed =
-      "https://www.youtube.com/feeds/videos.xml?channel_id=" +
-      encodeURIComponent(CONFIG.youtubeChannelId);
+      `https://www.youtube.com/feeds/videos.xml?channel_id=${encodeURIComponent(CONFIG.youtube.channelId)}`;
 
     const api =
-      "https://api.rss2json.com/v1/api.json?rss_url=" +
-      encodeURIComponent(feed);
+      `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feed)}`;
 
     const response = await fetch(api);
 
     if (!response.ok) {
-      throw new Error("Falha na conexão com o serviço de vídeos.");
+      throw new Error("Falha na conexão com o YouTube.");
     }
 
     const data = await response.json();
@@ -111,7 +121,10 @@ async function loadVideos() {
       throw new Error("Nenhum vídeo encontrado.");
     }
 
-    const videos = data.items.slice(0, CONFIG.maxVideos);
+    const videos = data.items.slice(
+      0,
+      CONFIG.youtube.maxVideos
+    );
 
     grid.innerHTML = videos.map(video => {
       const id = video.guid.split(":").pop();
@@ -145,27 +158,92 @@ async function loadVideos() {
       "Últimos vídeos do canal TRAUCRUZ.";
 
   } catch (error) {
-    console.error("Erro ao carregar YouTube:", error);
+    console.error("YouTube:", error);
 
     grid.innerHTML = `
       <div class="empty">
-        Não foi possível carregar os vídeos agora.
+        Não foi possível carregar os vídeos.
         <a
-          href="https://www.youtube.com/@${CONFIG.youtubeHandle}"
+          href="https://www.youtube.com/@${CONFIG.youtube.handle}"
           target="_blank"
-          rel="noopener"
+          rel="noopener noreferrer"
         >
-          ASSISTIR NO CANAL TRAUCRUZ
+          VISITAR CANAL
         </a>
       </div>
     `;
 
-    status.textContent = "Não foi possível atualizar os vídeos.";
+    status.textContent = "Erro ao atualizar vídeos.";
   }
 }
 
-// ==========================================
-// INICIALIZAÇÃO
-// ==========================================
+/* ==========================================
+   INSTAGRAM - GALERIA DE PUBLICAÇÕES
+========================================== */
 
-loadVideos();
+function loadInstagram() {
+  const container = getElement("instagramGrid");
+
+  if (!container) return;
+
+  if (!CONFIG.instagram.posts.length) {
+    container.innerHTML = `
+      <div class="empty">
+        <h3>MEU MUNDO NO INSTAGRAM</h3>
+        <p>Fotos, bastidores, momentos e novidades da TRAUCRUZ.</p>
+        <a
+          href="${CONFIG.instagram.url}"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          ACOMPANHAR @${CONFIG.instagram.username} ↗
+        </a>
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = CONFIG.instagram.posts.map(url => `
+    <div class="instagram-card">
+      <blockquote
+        class="instagram-media"
+        data-instgrm-permalink="${escapeHTML(url)}"
+        data-instgrm-version="14"
+      ></blockquote>
+    </div>
+  `).join("");
+
+  if (!document.getElementById("instagram-embed-script")) {
+    const script = document.createElement("script");
+    script.id = "instagram-embed-script";
+    script.src = "https://www.instagram.com/embed.js";
+    script.async = true;
+
+    document.body.appendChild(script);
+
+    script.onload = () => {
+      if (window.instgrm) {
+        window.instgrm.Embeds.process();
+      }
+    };
+  } else if (window.instgrm) {
+    window.instgrm.Embeds.process();
+  }
+}
+
+/* ==========================================
+   INICIALIZAÇÃO
+========================================== */
+
+function initSite() {
+  setupSite();
+  setupMenu();
+  loadInstagram();
+  loadVideos();
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initSite);
+} else {
+  initSite();
+}
