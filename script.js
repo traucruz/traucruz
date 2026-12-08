@@ -12,7 +12,7 @@ const CONFIG = {
 };
 
 // ANO AUTOMÁTICO
-document.getElementById("year").textContent =
+document.getElementById("year").textContent = new Date().getFullYear();
   new Date().getFullYear();
 
 // MENU PARA CELULAR
