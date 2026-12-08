@@ -4,14 +4,10 @@ const CONFIG = {
 
   instagramUrl: "https://www.instagram.com/_tcz.nz/",
 
-  // ADICIONE SUAS PUBLICAÇÕES AQUI
+  // PUBLICAÇÕES DO INSTAGRAM
   instagramPosts: [
-    "https://www.instagram.com/reel/DgKk7RjhCzD/"
+    "https://www.instagram.com/reel/DgKk7RjhCzD/",
     "https://www.instagram.com/reel/DgfrdBQtMG2/"
-
-    // Exemplos para adicionar outras:
-    // ,"https://www.instagram.com/reel/ID_DA_PUBLICACAO/"
-    // ,"https://www.instagram.com/p/ID_DA_FOTO/"
   ]
 };
 
@@ -142,6 +138,7 @@ function loadInstagram() {
 
   gallery.innerHTML = posts.map((link, index) => `
     <article class="instagram-card">
+
       <div class="instagram-embed-wrap">
         <blockquote
           class="instagram-media"
@@ -154,16 +151,19 @@ function loadInstagram() {
          href="${link}"
          target="_blank"
          rel="noopener noreferrer">
+
         PUBLICAÇÃO ${String(index + 1).padStart(2, "0")}
+
         <span>ABRIR NO INSTAGRAM ↗</span>
       </a>
+
     </article>
   `).join("");
 
   processInstagramEmbeds();
 }
 
-// PROCESSAR INCORPORAÇÕES OFICIAIS
+// PROCESSAR INCORPORAÇÕES DO INSTAGRAM
 function processInstagramEmbeds() {
   if (window.instgrm && window.instgrm.Embeds) {
     window.instgrm.Embeds.process();
@@ -174,15 +174,11 @@ function processInstagramEmbeds() {
     document.getElementById("instagram-embed-script");
 
   if (embedScript) {
-    embedScript.addEventListener(
-      "load",
-      () => {
-        if (window.instgrm) {
-          window.instgrm.Embeds.process();
-        }
-      },
-      { once: true }
-    );
+    embedScript.addEventListener("load", () => {
+      if (window.instgrm) {
+        window.instgrm.Embeds.process();
+      }
+    }, { once: true });
   }
 }
 
@@ -197,6 +193,6 @@ function escapeHTML(value) {
   })[char]);
 }
 
-// INICIAR
+// INICIAR SITE
 loadVideos();
 loadInstagram();
