@@ -1,26 +1,46 @@
 
 const CONFIG = {
   youtubeChannelId: "UCzehOWroVqWjjjNiwot1-HQ",
-  instagramUrl: "https://www.instagram.com/_tcz.nz/"
+
+  instagramUrl: "https://www.instagram.com/_tcz.nz/",
+
+  // ADICIONE SUAS PUBLICAÇÕES AQUI
+  instagramPosts: [
+    "https://www.instagram.com/reel/DgKk7RjhCzD/"
+
+    // Exemplos para adicionar outras:
+    // ,"https://www.instagram.com/reel/ID_DA_PUBLICACAO/"
+    // ,"https://www.instagram.com/p/ID_DA_FOTO/"
+  ]
 };
 
-// Ano automático no rodapé
+// ANO AUTOMÁTICO
 document.getElementById("year").textContent =
   new Date().getFullYear();
 
-// Menu para celular
-document.getElementById("menuToggle").addEventListener("click", () => {
-  document.getElementById("nav").classList.toggle("open");
+// MENU PARA CELULAR
+const menuToggle = document.getElementById("menuToggle");
+const nav = document.getElementById("nav");
+
+menuToggle.addEventListener("click", () => {
+  const opened = nav.classList.toggle("open");
+
+  menuToggle.setAttribute("aria-expanded", opened);
+  menuToggle.setAttribute(
+    "aria-label",
+    opened ? "Fechar menu" : "Abrir menu"
+  );
 });
 
-// Fechar menu ao clicar em um link
+// FECHAR MENU AO CLICAR
 document.querySelectorAll("#nav a").forEach(link => {
   link.addEventListener("click", () => {
-    document.getElementById("nav").classList.remove("open");
+    nav.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
   });
 });
 
-// Carregar vídeos do YouTube
+// CARREGAR VÍDEOS DO YOUTUBE
 async function loadVideos() {
   const grid = document.getElementById("videoGrid");
   const status = document.getElementById("videoStatus");
@@ -68,7 +88,8 @@ async function loadVideos() {
       `;
     }).join("");
 
-    status.textContent = "Vídeos atualizados ao abrir a página.";
+    status.textContent =
+      "Vídeos atualizados ao abrir a página.";
 
   } catch (error) {
     grid.innerHTML = `
@@ -82,7 +103,89 @@ async function loadVideos() {
   }
 }
 
-// Evitar inserir caracteres HTML vindos do feed
+// CARREGAR PUBLICAÇÕES DO INSTAGRAM
+function loadInstagram() {
+  const gallery = document.getElementById("instagramGallery");
+
+  const posts = CONFIG.instagramPosts
+    .map(link => {
+      try {
+        const url = new URL(link);
+
+        if (
+          url.hostname !== "www.instagram.com" &&
+          url.hostname !== "instagram.com"
+        ) {
+          return null;
+        }
+
+        if (!/^\/(p|reel|tv)\//.test(url.pathname)) {
+          return null;
+        }
+
+        return url.origin + url.pathname.replace(/\/?$/, "/");
+      } catch {
+        return null;
+      }
+    })
+    .filter(Boolean);
+
+  if (posts.length === 0) {
+    gallery.innerHTML = `
+      <div class="empty">
+        Nenhuma publicação cadastrada ainda.
+      </div>
+    `;
+    return;
+  }
+
+  gallery.innerHTML = posts.map((link, index) => `
+    <article class="instagram-card">
+      <div class="instagram-embed-wrap">
+        <blockquote
+          class="instagram-media"
+          data-instgrm-permalink="${link}"
+          data-instgrm-version="14">
+        </blockquote>
+      </div>
+
+      <a class="instagram-open"
+         href="${link}"
+         target="_blank"
+         rel="noopener noreferrer">
+        PUBLICAÇÃO ${String(index + 1).padStart(2, "0")}
+        <span>ABRIR NO INSTAGRAM ↗</span>
+      </a>
+    </article>
+  `).join("");
+
+  processInstagramEmbeds();
+}
+
+// PROCESSAR INCORPORAÇÕES OFICIAIS
+function processInstagramEmbeds() {
+  if (window.instgrm && window.instgrm.Embeds) {
+    window.instgrm.Embeds.process();
+    return;
+  }
+
+  const embedScript =
+    document.getElementById("instagram-embed-script");
+
+  if (embedScript) {
+    embedScript.addEventListener(
+      "load",
+      () => {
+        if (window.instgrm) {
+          window.instgrm.Embeds.process();
+        }
+      },
+      { once: true }
+    );
+  }
+}
+
+// PROTEGER TEXTO HTML
 function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, char => ({
     "&": "&amp;",
@@ -93,4 +196,6 @@ function escapeHTML(value) {
   })[char]);
 }
 
+// INICIAR
 loadVideos();
+loadInstagram();
