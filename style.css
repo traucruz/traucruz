@@ -15,6 +15,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 80px;
 }
 
 body {
@@ -85,7 +86,12 @@ nav a:hover,
   align-items: center;
   position: relative;
   overflow: hidden;
-  background: radial-gradient(ellipse at 82% 50%, #501016 0%, #1c0b0d 25%, #090909 62%);
+  background: radial-gradient(
+    ellipse at 82% 50%,
+    #501016 0%,
+    #1c0b0d 25%,
+    #090909 62%
+  );
 }
 
 .hero:after {
@@ -206,6 +212,8 @@ h1 {
   padding-bottom: 8px;
 }
 
+/* YOUTUBE */
+
 .video-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -216,6 +224,7 @@ h1 {
   background: var(--panel);
   border: 1px solid #252525;
   transition: .2s;
+  min-width: 0;
 }
 
 .video-card:hover {
@@ -261,39 +270,85 @@ h1 {
   margin-top: 15px;
 }
 
+/* INSTAGRAM */
+
 .instagram-section {
   background: #0d0d0d;
 }
 
-.instagram-gallery {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 20px;
+.instagram-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+  align-items: start;
+}
+
+.instagram-card {
+  min-width: 0;
+  background: #111;
+  border: 1px solid #292929;
+  overflow: hidden;
+  transition: .2s;
+}
+
+.instagram-card:hover {
+  border-color: #63232a;
+  transform: translateY(-3px);
 }
 
 .instagram-embed-wrap {
   width: 100%;
-  max-width: 540px;
-  min-height: 250px;
+  min-width: 0;
   display: flex;
   justify-content: center;
   overflow: hidden;
+  background: #fff;
 }
 
 .instagram-media {
   background: #fff;
   border: 0;
-  border-radius: 4px;
+  border-radius: 0 !important;
   margin: 0 auto !important;
   width: 100% !important;
   max-width: 540px !important;
   min-width: 280px !important;
 }
 
-.instagram-watch {
-  align-self: center;
+.instagram-open {
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #ddd;
 }
+
+.instagram-open span {
+  color: var(--red);
+  font-size: 10px;
+}
+
+.instagram-open:hover {
+  color: var(--red);
+}
+
+.instagram-footer {
+  color: #999;
+  text-align: center;
+  font-size: 13px;
+  margin: 35px 0 18px;
+}
+
+.instagram-profile {
+  display: table;
+  margin: 0 auto;
+}
+
+/* SOBRE MIM */
 
 .about {
   background: linear-gradient(110deg, #16090b, #090909 70%);
@@ -341,6 +396,8 @@ h1 {
   line-height: 1.5;
 }
 
+/* REDES SOCIAIS */
+
 .social-links {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -364,6 +421,8 @@ h1 {
   border-color: var(--red);
 }
 
+/* RODAPÉ */
+
 footer {
   padding: 30px 9%;
   border-top: 1px solid #222;
@@ -377,6 +436,18 @@ footer p {
   letter-spacing: 1px;
   color: #777;
   margin: 0;
+}
+
+/* CELULARES E TABLETS */
+
+@media (max-width: 850px) {
+  .video-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .instagram-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 700px) {
