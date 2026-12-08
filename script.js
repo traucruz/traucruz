@@ -7,6 +7,7 @@ const CONFIG = {
   // ADICIONE SUAS PUBLICAÇÕES AQUI
   instagramPosts: [
     "https://www.instagram.com/reel/DgKk7RjhCzD/"
+    "https://www.instagram.com/reel/DgfrdBQtMG2/"
 
     // Exemplos para adicionar outras:
     // ,"https://www.instagram.com/reel/ID_DA_PUBLICACAO/"
